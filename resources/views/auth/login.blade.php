@@ -24,9 +24,9 @@
             justify-content: center;
             padding: 50px 40px;
             color: #fff;
-            /* Menggunakan gambar rak buku premium dengan overlay gelap mewah */
-            background: linear-gradient(135deg, rgba(13, 33, 68, 0.94) 0%, rgba(15, 52, 96, 0.90) 100%), 
-                        url('https://images.unsplash.com/photo-1507842217343-583bb7270b66?auto=format&fit=crop&w=1200&q=80');
+            /* Foto gerbang/papan nama SMAN 7 Pontianak sebagai latar belakang, dengan overlay gelap agar teks tetap terbaca */
+            background: linear-gradient(135deg, rgba(13, 33, 68, 0.88) 0%, rgba(15, 52, 96, 0.82) 100%), 
+                        url('{{ asset("images/foto_sekolah.jpg") }}');
             background-size: cover;
             background-position: center;
             position: relative;
