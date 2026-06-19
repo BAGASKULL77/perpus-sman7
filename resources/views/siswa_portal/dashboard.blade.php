@@ -130,7 +130,7 @@
             <div class="d-flex flex-column gap-3">
                 <div class="d-flex align-items-start gap-2.5">
                     <span class="badge bg-primary-subtle text-primary border border-primary-subtle px-2 py-1 fw-bold text-uppercase font-monospace" style="font-size: 0.65rem; min-width: 75px; text-align: center;">Literasi</span>
-                    <div class="small text-secondary mt-0.5">Batas kuota maksimal pengambilan adalah <strong class="text-dark">3 eksemplar buku</strong> per sirkulasi.</div>
+                    <div class="small text-secondary mt-0.5">Batas kuota maksimal pengambilan adalah <strong class="text-dark">3 total buku</strong> per sirkulasi.</div>
                 </div>
                 <div class="d-flex align-items-start gap-2.5">
                     <span class="badge bg-success-subtle text-success border border-success-subtle px-2 py-1 fw-bold text-uppercase font-monospace" style="font-size: 0.65rem; min-width: 75px; text-align: center;">Pelajaran</span>
