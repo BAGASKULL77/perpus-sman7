@@ -51,8 +51,8 @@
                     <th class="text-center" style="width: 5%">No</th>
                     <th style="width: 25%">Siswa / Anggota</th>
                     <th style="width: 30%">Buku Dipinjam</th>
-                    <th style="width: 13%">Tgl Pinjam</th>
-                    <th style="width: 13%">Tgl Kembali</th>
+                    <th style="width: 13%">Tanggal Pinjam</th>
+                    <th style="width: 13%">Tanggal Kembali</th>
                     <th style="width: 10%">Status</th>
                     <th class="text-center" style="width: 4%">Aksi</th>
                 </tr>
