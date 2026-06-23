@@ -2,75 +2,134 @@
 @section('title', 'Dashboard — SmartLib 7')
 @section('page_title', 'Dashboard Admin')
 
+@section('styles')
+<style>
+    /* ── Stat Cards ── */
+    .stat-card {
+        border: 1px solid #e2e8f0;
+        border-radius: 14px;
+        padding: 18px 20px;          /* <-- padding dalam card agar tidak mepet tepi */
+        background: #ffffff;
+        box-shadow: 0 1px 6px rgba(15,23,42,.06);
+        transition: box-shadow .2s ease, transform .2s ease;
+        height: 100%;
+    }
+    .stat-card:hover {
+        box-shadow: 0 6px 20px rgba(15,23,42,.10);
+        transform: translateY(-2px);
+    }
+    .stat-card .stat-label {
+        font-size: .68rem;
+        text-transform: uppercase;
+        letter-spacing: .6px;
+        color: #94a3b8;
+        font-weight: 600;
+        margin-bottom: 6px;
+    }
+    .stat-card .stat-value {
+        font-size: 1.65rem;
+        font-weight: 800;
+        line-height: 1;
+        margin-bottom: 0;
+    }
+    .stat-icon {
+        width: 40px; height: 40px;
+        border-radius: 10px;
+        display: flex; align-items: center; justify-content: center;
+        font-size: 1.15rem;
+        flex-shrink: 0;
+    }
+</style>
+@endsection
+
 @section('content')
 {{-- Stat Cards --}}
 <div class="row g-3 mb-4">
+
     <div class="col-xl-2 col-md-4 col-6">
         <div class="card stat-card">
-            <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <p class="text-muted mb-1" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px">Total Judul</p>
                     <h2 class="fw-bold mb-0">{{ $stats['total_judul'] }}</h2>
                 </div>
-                <div class="stat-icon" style="background:#eff6ff"><i class="bi bi-journal-text text-primary"></i></div>
+                <div class="stat-icon" style="background:#eff6ff">
+                    <i class="bi bi-journal-text text-primary"></i>
+                </div>
             </div>
         </div>
     </div>
+
     <div class="col-xl-2 col-md-4 col-6">
         <div class="card stat-card">
-            <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <p class="text-muted mb-1" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px">Stok Buku</p>
                     <h2 class="fw-bold mb-0">{{ $stats['total_buku'] }}</h2>
                 </div>
-                <div class="stat-icon" style="background:#f0fdf4"><i class="bi bi-book text-success"></i></div>
+                <div class="stat-icon" style="background:#f0fdf4">
+                    <i class="bi bi-book text-success"></i>
+                </div>
             </div>
         </div>
     </div>
+
     <div class="col-xl-2 col-md-4 col-6">
         <div class="card stat-card">
-            <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <p class="text-muted mb-1" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px">Total Siswa</p>
                     <h2 class="fw-bold mb-0">{{ $stats['total_siswa'] }}</h2>
                 </div>
-                <div class="stat-icon" style="background:#f5f3ff"><i class="bi bi-people" style="color:#7c3aed"></i></div>
+                <div class="stat-icon" style="background:#f5f3ff">
+                    <i class="bi bi-people" style="color:#7c3aed"></i>
+                </div>
             </div>
         </div>
     </div>
+
     <div class="col-xl-2 col-md-4 col-6">
         <div class="card stat-card">
-            <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <p class="text-muted mb-1" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px">Dipinjam</p>
-                    <h2 class="fw-bold mb-0 text-warning">{{ $stats['pinjam_aktif'] }}</h2>
+                    <h2 class="fw-bold mb-0">{{ $stats['pinjam_aktif'] }}</h2>
                 </div>
-                <div class="stat-icon" style="background:#fffbeb"><i class="bi bi-arrow-up-right-circle text-warning"></i></div>
+                <div class="stat-icon" style="background:#fffbeb">
+                    <i class="bi bi-arrow-up-right-circle text-warning"></i>
+                </div>
             </div>
         </div>
     </div>
+
     <div class="col-xl-2 col-md-4 col-6">
         <div class="card stat-card">
-            <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex justify-content-between align-items-center">
                 <div>
-                    <p class="text-muted mb-1" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px">Terlambat</p>
-                    <h2 class="fw-bold mb-0 text-danger">{{ $stats['terlambat'] }}</h2>
+                   <p class="text-muted mb-1" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px">Terlambat</p>
+                    <h2 class="fw-bold mb-0">{{ $stats['terlambat'] }}</h2>
                 </div>
-                <div class="stat-icon" style="background:#fef2f2"><i class="bi bi-clock-history text-danger"></i></div>
+                <div class="stat-icon" style="background:#fef2f2">
+                    <i class="bi bi-clock-history text-danger"></i>
+                </div>
             </div>
         </div>
     </div>
+
     <div class="col-xl-2 col-md-4 col-6">
         <div class="card stat-card">
-            <div class="d-flex justify-content-between align-items-start">
+            <div class="d-flex justify-content-between align-items-center">
                 <div>
                     <p class="text-muted mb-1" style="font-size:.7rem;text-transform:uppercase;letter-spacing:.5px">Kembali Hari Ini</p>
-                    <h2 class="fw-bold mb-0 text-success">{{ $stats['dikembalikan_hari_ini'] }}</h2>
+                    <h2 class="fw-bold mb-0">{{ $stats['dikembalikan_hari_ini'] }}</h2>
                 </div>
-                <div class="stat-icon" style="background:#f0fdf4"><i class="bi bi-check-circle text-success"></i></div>
+                <div class="stat-icon" style="background:#f0fdf4">
+                    <i class="bi bi-check-circle text-success"></i>
+                </div>
             </div>
         </div>
     </div>
+
 </div>
 
 <div class="row g-3">
