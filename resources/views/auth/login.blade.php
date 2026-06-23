@@ -301,10 +301,6 @@
             </button>
         </form>
 
-        <div class="hint-box">
-            <div class="mb-1"><strong>Login Admin:</strong> <code>admin</code> / <code>admin123</code></div>
-            <div><strong>Login Siswa:</strong> <code>siswa01</code> / <code>siswa123</code></div>
-        </div>
     </div>
 
 <script>
