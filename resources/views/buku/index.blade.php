@@ -12,7 +12,7 @@
                 <div class="col-md-4">
                     <div class="input-group">
                         <span class="input-group-text border-0 bg-light text-muted"><i class="bi bi-search"></i></span>
-                        <input type="text" name="search" class="form-control border-0 bg-light rounded-end-3" placeholder="Cari judul atau pengarang..." value="{{ request('search') }}">
+                        <input type="text" name="search" class="form-control border-0 bg-light rounded-end-3" placeholder="Cari judul/pengarang..." value="{{ request('search') }}">
                     </div>
                 </div>
                 {{-- Dropdown Kategori --}}
