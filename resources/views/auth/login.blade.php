@@ -119,18 +119,30 @@
             box-shadow: 0 6px 15px rgba(70, 162, 218, 0.3);
         }
 
-        /* Fitur List */
-        .features-container { width: 100%; max-width: 380px; }
+        /* Fitur List — Grid 2 Kolom (2x2), bukan menurun 1 kolom */
+        .features-container {
+            width: 100%;
+            max-width: 460px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            column-gap: 18px;
+            row-gap: 16px;
+        }
         .feature-item {
-            display: flex; align-items: center; gap: 12px;
-            color: rgba(255,255,255,.8); font-size: .88rem;
-            margin-bottom: 14px;
+            display: flex; align-items: flex-start; gap: 10px;
+            color: rgba(255,255,255,.8); font-size: .85rem;
+            margin-bottom: 0;
         }
         .feature-item .fi-icon {
             width: 34px; height: 34px; border-radius: 8px;
             background: rgba(255,255,255,.1);
             display: flex; align-items: center; justify-content: center;
             font-size: .95rem; flex-shrink: 0; color: #38bdf8;
+        }
+        .feature-item span { line-height: 1.3; padding-top: 6px; }
+
+        @media (max-width: 480px) {
+            .features-container { grid-template-columns: 1fr; }
         }
 
         /* ── Right panel / login card ── */
