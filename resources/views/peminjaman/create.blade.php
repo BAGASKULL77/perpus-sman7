@@ -2,6 +2,36 @@
 @section('title', 'Catat Peminjaman')
 @section('page_title', 'Catat Peminjaman Baru')
 
+@section('styles')
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/choices.js/public/assets/styles/choices.min.css" />
+
+<style>
+    .buku-item { transition: background-color 0.15s ease; }
+    .buku-item:hover { background-color: #f8fafc; }
+    .buku-item:has(input:checked) { background-color: #f1f5f9; }
+    .input-group:focus-within { border-color: var(--sl-accent); }
+    .sticky-top { background-color: #f8fafc !important; }
+
+    /* Custom style Choices.js agar serasi dengan Bootstrap */
+    .choices__inner {
+        background-color: #fff !important;
+        border: 1px solid #cbd5e1 !important;
+        border-radius: 10px !important;
+        padding: 6px 12px !important;
+        min-height: 43px !important;
+        font-size: 0.9rem;
+    }
+    .choices__list--dropdown {
+        border-radius: 10px !important;
+        box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1) !important;
+    }
+    .choices__list--dropdown .choices__item--selectable.is-highlighted {
+        background-color: var(--sl-accent, #2563eb) !important;
+        color: #fff !important;
+    }
+</style>
+@endsection
+
 @section('content')
 <div class="row justify-content-center">
     <div class="col-lg-8">
@@ -35,12 +65,11 @@
             <form action="{{ route('peminjaman.store') }}" method="POST">
                 @csrf
                 
-                {{-- Komponen Seleksi Siswa --}}
+                {{-- Komponen Seleksi Siswa dengan Fitur Search --}}
                 <div class="mb-4">
                     <label class="form-label fw-bold small text-secondary text-uppercase mb-2">Pilih Anggota / Siswa <span class="text-danger">*</span></label>
-                    <div class="input-group" style="border-radius: 10px; overflow: hidden;">
-                        <span class="input-group-text border-end-0 bg-light"><i class="bi bi-person-check-fill text-muted"></i></span>
-                        <select name="id_siswa" class="form-select border-start-0 ps-1" required style="padding: 11px 14px; font-size: 0.9rem;">
+                    <div>
+                        <select name="id_siswa" id="selectSiswaSearch" class="form-select" required>
                             <option value="">-- Cari Nama Siswa / Kelas --</option>
                             @foreach($siswa as $s)
                                 <option value="{{ $s->id_siswa }}" {{ old('id_siswa') == $s->id_siswa ? 'selected' : '' }}>
@@ -131,27 +160,32 @@
 </div>
 @endsection
 
-@section('styles')
-<style>
-    .buku-item { transition: background-color 0.15s ease; }
-    .buku-item:hover { background-color: #f8fafc; }
-    .buku-item:has(input:checked) { background-color: #f1f5f9; }
-    .input-group:focus-within { border-color: var(--sl-accent); }
-    .sticky-top { background-color: #f8fafc !important; }
-</style>
-@endsection
-
 @section('scripts')
+<script src="https://cdn.jsdelivr.net/npm/choices.js/public/assets/scripts/choices.min.js"></script>
+
 <script>
+    document.addEventListener('DOMContentLoaded', function() {
+        // Mengubah select html biasa menjadi searchable input dropdown
+        const element = document.getElementById('selectSiswaSearch');
+        const choices = new Choices(element, {
+            searchEnabled: true,
+            searchPlaceholderValue: 'Ketik nama siswa atau kelas untuk mencari...',
+            noResultsText: 'Siswa tidak ditemukan',
+            itemSelectText: 'Klik untuk memilih',
+            allowHTML: false
+        });
+
+        // Inisialisasi hitungan awal buku terpilih
+        updateCount();
+    });
+
     // Penanganan Klik Baris yang Aman dari Double-Trigger Checkbox
     function handleRowClick(event, rowElement) {
         if (event.target.tagName === 'INPUT') {
-            return; // Biarkan aksi bawaan berjalan jika tepat mengenai checkbox
+            return; 
         }
         const checkbox = rowElement.querySelector('input[type="checkbox"]');
         checkbox.checked = !checkbox.checked;
-        
-        // Trigger event 'change' secara manual agar fungsi validasi terpanggil
         checkbox.dispatchEvent(new Event('change'));
     }
 
@@ -168,14 +202,12 @@
         const totalChecked = document.querySelectorAll('input[name="buku_ids[]"]:checked').length;
         document.getElementById('jumlahDipilih').textContent = totalChecked;
 
-        // Validasi batasan kuota kategori Buku Literasi
         const checkedLiterasi = document.querySelectorAll('input.buku-literasi:checked').length;
         const warningBox = document.getElementById('warningLiterasi');
         const uncheckedsLiterasi = document.querySelectorAll('input.buku-literasi:not(:checked)');
 
         if (checkedLiterasi >= 3) {
             warningBox.classList.remove('d-none');
-            // Kunci checkbox literasi lain yang belum tercentang
             uncheckedsLiterasi.forEach(cb => {
                 cb.disabled = true;
                 cb.closest('.buku-item').style.opacity = '0.5';
@@ -183,7 +215,6 @@
             });
         } else {
             warningBox.classList.add('d-none');
-            // Buka kembali kunci jika kuota masih tersedia
             document.querySelectorAll('input.buku-literasi').forEach(cb => {
                 cb.disabled = false;
                 const row = cb.closest('.buku-item');
@@ -193,12 +224,8 @@
         }
     }
 
-    // Registrasi Event Listener ke Semua Komponen Checkbox
     document.querySelectorAll('input[name="buku_ids[]"]').forEach(cb => {
         cb.addEventListener('change', updateCount);
     });
-    
-    // Inisialisasi awal saat halaman selesai dimuat (menangani old data sesudah validasi gagal)
-    updateCount();
 </script>
 @endsection

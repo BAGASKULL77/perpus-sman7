@@ -145,6 +145,12 @@
                         <i class="bi bi-hourglass-split"></i> Riwayat Sirkulasi
                     </a>
                 </li>
+                <li class="nav-item">
+                    <a class="nav-link {{ request()->routeIs('siswa.portal.peminjaman.ajukan') ? 'active' : '' }}"
+                       href="{{ route('siswa.portal.peminjaman.ajukan') }}">
+                        <i class="bi bi-send-plus-fill"></i> Ajukan Peminjaman
+                    </a>
+                </li>
             </ul>
 
             <div class="ms-auto d-flex align-items-center gap-2.5 py-2 py-md-0">

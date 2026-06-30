@@ -205,7 +205,7 @@
     <div class="left-panel">
         
         <div class="brand-header">
-            <img src="{{ asset('logo.png') }}" alt="SmartLib 7" onerror="this.src='https://placehold.co/50/ffffff/2563eb?text=7'">
+            <img src="c:\Users\User\Downloads\logo.png" alt="SmartLib 7" onerror="this.src='https://placehold.co/50/ffffff/2563eb?text=7'">
             <div class="brand-header-text">
                 <h3>SmartLib 7</h3>
                 <p>SMA Negeri 7 Pontianak</p>

@@ -9,6 +9,7 @@ use App\Http\Controllers\PeminjamanController;
 use App\Http\Controllers\PengembalianController;
 use App\Http\Controllers\LaporanController;
 use App\Http\Controllers\SiswaPortalController;
+use App\Http\Controllers\PermintaanPeminjamanController;
 
 // ─── Auth ──────────────────────────────────────
 Route::get('/login', [AuthController::class, 'showLogin'])->name('login');
@@ -30,6 +31,10 @@ Route::middleware(['auth', 'role:admin'])->group(function () {
     Route::resource('peminjaman', PeminjamanController::class)
         ->only(['index', 'create', 'store', 'show']);
 
+    // Permintaan Peminjaman dari Siswa (Admin)
+    Route::post('/permintaan/{permintaan}/setujui', [PermintaanPeminjamanController::class, 'setujui'])->name('admin.permintaan.setujui');
+    Route::patch('/permintaan/{permintaan}/tolak',  [PermintaanPeminjamanController::class, 'tolak'])->name('admin.permintaan.tolak');
+
     // Pengembalian
     Route::get('/pengembalian',        [PengembalianController::class, 'index'])->name('pengembalian.index');
     Route::get('/pengembalian/create', [PengembalianController::class, 'create'])->name('pengembalian.create');
@@ -46,4 +51,9 @@ Route::middleware(['auth', 'role:siswa'])->prefix('portal')->name('siswa.portal.
     Route::get('/',         [SiswaPortalController::class, 'dashboard'])->name('dashboard');
     Route::get('/katalog',  [SiswaPortalController::class, 'katalog'])->name('katalog');
     Route::get('/riwayat',  [SiswaPortalController::class, 'riwayat'])->name('riwayat');
+
+    // Permintaan Peminjaman
+    Route::get('/ajukan',            [PermintaanPeminjamanController::class, 'ajukan'])->name('peminjaman.ajukan');
+    Route::post('/ajukan',           [PermintaanPeminjamanController::class, 'kirim'])->name('peminjaman.kirim');
+    Route::delete('/permintaan/{permintaan}/batal', [PermintaanPeminjamanController::class, 'batal'])->name('peminjaman.batal');
 });

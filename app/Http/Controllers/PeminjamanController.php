@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Models\Peminjaman;
 use App\Models\DetailPeminjaman;
+use App\Models\PermintaanPeminjaman;
 use App\Models\Siswa;
 use App\Models\Buku;
 use Illuminate\Http\Request;
@@ -20,7 +21,14 @@ class PeminjamanController extends Controller
         if ($request->search) $query->whereHas('siswa', fn($q) => $q->where('nama','like',"%{$request->search}%"));
         if ($request->status) $query->where('status', $request->status);
         $peminjaman = $query->latest()->paginate(10)->withQueryString();
-        return view('peminjaman.index', compact('peminjaman'));
+
+        // Ambil semua permintaan yang masih menunggu dari siswa
+        $permintaan = PermintaanPeminjaman::with('siswa')
+            ->where('status', 'menunggu')
+            ->latest()
+            ->get();
+
+        return view('peminjaman.index', compact('peminjaman', 'permintaan'));
     }
 
     public function create() {

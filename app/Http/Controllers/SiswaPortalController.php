@@ -2,6 +2,7 @@
 // app/Http/Controllers/SiswaPortalController.php
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use App\Models\Peminjaman;
 use App\Models\Buku;
@@ -41,9 +42,16 @@ class SiswaPortalController extends Controller
         ));
     }
 
-    public function katalog()
+    public function katalog(Request $request)
     {
-        $buku = Buku::orderBy('judul')->paginate(12);
+        $query = Buku::orderBy('judul');
+        if ($request->search) {
+            $query->where(function($q) use ($request) {
+                $q->where('judul', 'like', "%{$request->search}%")
+                  ->orWhere('pengarang', 'like', "%{$request->search}%");
+            });
+        }
+        $buku = $query->paginate(12)->withQueryString();
         return view('siswa_portal.katalog', compact('buku'));
     }
 
